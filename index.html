@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanway 公司科普 + 财务透视 · 把这家波兰太空光学公司从零讲清楚</title>
+<style>
+  :root{
+    --ink:#1a2332; --ink2:#41506a; --muted:#6b7891; --line:#e3e8f0;
+    --bg:#fbfcfe; --card:#ffffff; --space:#0d2240; --accent:#1f6feb;
+    --gold:#b8860b; --green:#1a8f5a; --red:#c0392b; --amber:#c77f17;
+    --chip:#eef3fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.85;font-size:17px;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px;}
+  header.hero{background:linear-gradient(160deg,#071a35 0%,#0d2240 55%,#13315c 100%);
+    color:#eaf1fb;padding:64px 0 56px;}
+  header.hero .wrap{max-width:880px}
+  .kicker{letter-spacing:.18em;font-size:13px;color:#8fb6f0;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:34px;line-height:1.35;margin:0 0 18px;font-weight:800;letter-spacing:.01em}
+  .hero p{font-size:18px;color:#c4d6f2;margin:0 0 10px}
+  .hero .meta{margin-top:22px;font-size:14px;color:#9fbdec;border-top:1px solid #1d3a63;padding-top:16px}
+  .hero .meta b{color:#dce9fb}
+  h2{font-size:25px;margin:54px 0 8px;font-weight:800;color:var(--space);
+    border-left:5px solid var(--accent);padding-left:14px;line-height:1.4}
+  h2 .num{color:var(--accent);font-weight:800;margin-right:8px}
+  h3{font-size:19px;margin:30px 0 6px;color:var(--ink);font-weight:700}
+  p{margin:14px 0}
+  .lead{font-size:18.5px;color:var(--ink2)}
+  .callout{background:#fff8e8;border:1px solid #f0dca6;border-radius:12px;padding:16px 18px;margin:20px 0;font-size:16px}
+  .callout.blue{background:#eef5ff;border-color:#c4dbfb}
+  .callout.red{background:#fdeeec;border-color:#f3c4bd}
+  .callout b{color:var(--space)}
+  figure{margin:26px 0;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:18px 16px 12px;box-shadow:0 1px 3px rgba(13,34,64,.05)}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+  table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f2f6fc;color:var(--space);font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .src{font-size:12.5px;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap}
+  .s-star{background:#fdf3d6;color:#9a6b00}      /* ★ */
+  .s-calc{background:#e4f0ff;color:#1457b8}      /* ◆ */
+  .s-third{background:#eef0f3;color:#566}        /* ◇ */
+  .s-infer{background:#f1e8fb;color:#7a3fb5}     /* ▽ */
+  .s-warn{background:#fde7e3;color:#b5341f}      /* ⚠ */
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px;font-size:13.5px}
+  .legend span{background:var(--chip);border:1px solid var(--line);border-radius:20px;padding:4px 12px}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:20px;margin-right:6px}
+  .t-done{background:#e3f6ec;color:var(--green)}
+  .t-claim{background:#fff3da;color:var(--gold)}
+  .t-infer{background:#f1e8fb;color:#7a3fb5}
+  .t-open{background:#fdeae6;color:var(--red)}
+  ul.clean{padding-left:20px} ul.clean li{margin:9px 0}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .panel.myth{border-color:#f3c4bd;background:#fdf3f1}
+  .panel.real{border-color:#bfe3cd;background:#f1faf4}
+  .panel h4{margin:0 0 8px;font-size:16px}
+  .panel.myth h4{color:var(--red)} .panel.real h4{color:var(--green)}
+  .timeline{position:relative;margin:24px 0;padding-left:26px;border-left:3px solid #d4def0}
+  .ev{position:relative;margin:0 0 22px}
+  .ev::before{content:"";position:absolute;left:-34px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px #cdddf6}
+  .ev .yr{font-weight:800;color:var(--space)}
+  .ev .d{font-size:15px;color:var(--ink2);margin-top:2px}
+  .disc{background:#0d2240;color:#c4d6f2;border-radius:14px;padding:20px 22px;margin:30px 0;font-size:14.5px;line-height:1.8}
+  .disc b{color:#fff}
+  .checklist li{list-style:none;position:relative;padding-left:30px;margin:11px 0}
+  .checklist li::before{content:"☐";position:absolute;left:0;top:0;color:var(--accent);font-size:19px;font-weight:700}
+  ul.checklist{padding-left:0}
+  .secnote{font-size:14px;color:var(--muted);margin-top:-2px}
+  footer{margin:50px 0 40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+  footer a{color:var(--accent);text-decoration:none}
+  a{color:var(--accent)}
+  @media(max-width:680px){.twocol{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Company Plain Explainer · 公司科普 + 财务透视</div>
+    <h1>一台波兰造的望远镜，2026 年要飞到月球轨道——<br>但这家公司每个季度烧掉一千多万兹罗提</h1>
+    <p>大多数人听到「Scanway」，第一反应是：没听过。听过的人，又容易被「上月球」「和美国 Intuitive Machines 合作」「ESA 合同」这些词冲昏头，把它想成下一个太空巨头。</p>
+    <p>这一篇，我们不下买卖结论，只做一件事：<b>把这家公司从零讲清楚</b>——它到底造什么、卖给谁、所在的小卫星行业怎么运转、钱怎么赚、现在走到哪一步、最容易被误解在哪，以及要真正看懂它、接下来该盯哪些证据。最后再附一份带来源标注的财务透视，作为「理解经营阶段」的上下文。</p>
+    <div class="meta">
+      <b>Scanway S.A.</b>（华沙证券交易所 GPW 主板，代码 SCANWAY / SCW，ISIN PLSCWAY00018）｜波兰·弗罗茨瓦夫｜报告货币 PLN（兹罗提）｜2023-10-11 登陆 NewConnect，2026-03-27 转主板<br>
+      <b>重要</b>：本公司<b>无任何美国 SEC 备案</b>（EDGAR 全文检索 0 命中，已验证），全部法定披露在波兰监管体系（ESPI/EBI + 年报）。
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 0 冷开场 -->
+<h2><span class="num">0</span>为什么这家小公司值得你花点时间</h2>
+<p class="lead">先抛一个反差：2024 年 7 月，欧洲最新一代运载火箭阿丽亚娜 6 号（Ariane 6）首飞，全世界看到的那组火箭分离画面，是用 <b>Scanway 的相机系统</b>拍下来的，至今还被欧洲航天局 ESA 拿去做宣传材料。同一年，波兰史上最大的卫星望远镜被装上了 EagleEye 微卫星，造它的也是 Scanway。</p>
+<p>听起来像个明星公司。但把财务报表翻开，你会看到另一面：2024 年它净亏损约 180 万兹罗提，经营活动现金流是负的；到 2025 年靠一次大规模增发募了 2,500 多万兹罗提才把账上现金补到 2,550 万；结果仅仅一个季度后——2026 年第一季度——现金又掉回 1,350 万左右，单季净烧掉一千两百万。于是 2026 年 5 月，公司又宣布了一轮新的增资。</p>
+<p>这就是理解 Scanway 的核心张力：<b>它在技术和声望上已经站上了欧洲乃至全球太空舞台，但在商业和现金流上，还是一家需要靠不断融资续命的早期硬件公司</b>。这两件事都是真的，缺了任何一面，你对它的判断都会跑偏。</p>
+<p>为什么会出现这种「声望领先、现金落后」的错位？因为太空硬件是一门<b>典型的「先重投入、后慢回收」生意</b>。你得先花好几年、烧掉大量研发和设备投入，把一台从没存在过的望远镜做出来、送上天、证明它能用；而真正能规模化赚钱的阶段——同一套方案被反复复制、订单稳定流入——往往要等技术验证完成之后才开始。Scanway 现在恰好卡在这个「验证已经成功、规模还没到来」的中间地带。这个阶段最危险也最关键的变量，不是技术，而是<b>现金</b>：能不能在烧完之前，把融资和订单接上。</p>
+<p>所以这篇科普会刻意做一件事：<b>把「技术叙事」和「商业现实」分开摆</b>。技术上，它确实有料；商业上，它还很稚嫩。两者都讲透，你才不会被任何一面的极端说法带跑。</p>
+<p>读完这一篇，你应该能用大白话向别人解释：Scanway 卖的到底是什么、为什么会有人买、它的钱从哪来、烧到哪去、以及哪些「大数字」是被误读的。我们一步步来。</p>
+
+<!-- 1 一句话 -->
+<h2><span class="num">1</span>一句话先讲懂</h2>
+<p class="lead">Scanway 是一家<b>给小卫星造「眼睛」的波兰光学公司</b>：核心产品是装在小卫星上的光学望远镜和相机系统，让卫星能从太空看清地球、看清月球；同时它还有一条「副业线」，把同样的机器视觉技术卖给工厂做产线质检。</p>
+
+<figure>
+<svg viewBox="0 0 820 250" role="img" aria-label="公司定位图">
+  <rect x="0" y="0" width="820" height="250" fill="#fff"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2240">Scanway 的定位：光学 + 电子 + 软件的交叉点</text>
+  <circle cx="300" cy="150" r="95" fill="#1f6feb" opacity="0.12" stroke="#1f6feb"/>
+  <circle cx="430" cy="150" r="95" fill="#1a8f5a" opacity="0.12" stroke="#1a8f5a"/>
+  <circle cx="365" cy="90" r="80" fill="#b8860b" opacity="0.12" stroke="#b8860b"/>
+  <text x="250" y="175" text-anchor="middle" font-size="15" fill="#1457b8" font-weight="700">光学</text>
+  <text x="245" y="195" text-anchor="middle" font-size="12" fill="#41506a">镜片·镜筒·成像</text>
+  <text x="490" y="175" text-anchor="middle" font-size="15" fill="#1a8f5a" font-weight="700">电子</text>
+  <text x="492" y="195" text-anchor="middle" font-size="12" fill="#41506a">相机·图像采集</text>
+  <text x="365" y="60" text-anchor="middle" font-size="15" fill="#9a6b00" font-weight="700">软件/AI</text>
+  <text x="365" y="78" text-anchor="middle" font-size="12" fill="#41506a">数据处理·分析</text>
+  <text x="370" y="135" text-anchor="middle" font-size="14" font-weight="800" fill="#0d2240">Scanway</text>
+  <text x="370" y="155" text-anchor="middle" font-size="11" fill="#0d2240">完整光学数据链</text>
+</svg>
+<figcaption>公司自我定位为「光学 / 电子 / 软件」三者交叉的完整光学数据链供应商——不只造望远镜，还要做后端的图像采集、处理与分析。<span class="src s-star">★</span> FY2024 年报致股东信。</figcaption>
+</figure>
+
+<p>很多人第一次接触它，会卡在「它到底算航天公司、光学公司、还是软件公司」。其实最准确的理解是：<b>它是一家以光学为根、同时往电子和软件两端延伸的工程公司</b>。光学是它的看家本领，电子让光学变成可用的相机，软件则让拍到的图像变成有价值的信息。三者缺一不可，而它的护城河恰恰来自三者结合的工程能力，而非任何单一技术。把这一点真正想清楚之后，后面所有的业务划分和战略选择就都顺理成章了。</p>
+<p>把这句话拆开记三个关键词：<b>小卫星</b>（不是大型科学卫星，而是几公斤到一百多公斤的小型卫星，2024 年全球 97% 的卫星发射都属于 1,200 公斤以下的小卫星 <span class="src s-star">★</span>）；<b>光学仪器</b>（望远镜、相机——卫星要「看」，就必须有它）；<b>项目制</b>（它的收入不是按月订阅，而是一个个航天项目按里程碑结算，这一点后面会反复提到，因为它决定了财务的全部脾气）。</p>
+
+<!-- 2 卖什么 -->
+<h2><span class="num">2</span>这家公司到底卖什么</h2>
+<p>Scanway 的业务可以干净地分成两块：占主导的 <b>太空段（Space）</b>，和稳定贡献现金的 <b>工业段（Industry）</b>。</p>
+
+<figure>
+<svg viewBox="0 0 820 360" role="img" aria-label="产品栈">
+  <rect x="0" y="0" width="820" height="360" fill="#fff"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2240">Scanway 产品栈</text>
+  <!-- Space -->
+  <rect x="30" y="48" width="370" height="290" rx="12" fill="#eef5ff" stroke="#1f6feb"/>
+  <text x="215" y="74" text-anchor="middle" font-size="15" font-weight="800" fill="#1457b8">太空段 Space（主业）</text>
+  <rect x="50" y="90" width="330" height="52" rx="8" fill="#fff" stroke="#c4dbfb"/>
+  <text x="62" y="112" font-size="13.5" font-weight="700" fill="#0d2240">对地观测望远镜</text>
+  <text x="62" y="131" font-size="12" fill="#41506a">EagleEye、Marble、Nara Space 甲烷监测</text>
+  <rect x="50" y="150" width="330" height="52" rx="8" fill="#fff" stroke="#c4dbfb"/>
+  <text x="62" y="172" font-size="13.5" font-weight="700" fill="#0d2240">月球测绘望远镜</text>
+  <text x="62" y="191" font-size="12" fill="#41506a">供货 Intuitive Machines（美·Nasdaq）</text>
+  <rect x="50" y="210" width="330" height="52" rx="8" fill="#fff" stroke="#c4dbfb"/>
+  <text x="62" y="232" font-size="13.5" font-weight="700" fill="#0d2240">火箭/卫星相机系统</text>
+  <text x="62" y="251" font-size="12" fill="#41506a">Ariane 6 首飞相机、对接巡检相机</text>
+  <rect x="50" y="270" width="330" height="52" rx="8" fill="#fff" stroke="#c4dbfb"/>
+  <text x="62" y="292" font-size="13.5" font-weight="700" fill="#0d2240">月面数据处理链 + 国防光电</text>
+  <text x="62" y="311" font-size="12" fill="#41506a">ESA 多光谱处理、Flytronic 无人机光电头</text>
+  <!-- Industry -->
+  <rect x="420" y="48" width="370" height="290" rx="12" fill="#f1faf4" stroke="#1a8f5a"/>
+  <text x="605" y="74" text-anchor="middle" font-size="15" font-weight="800" fill="#1a8f5a">工业段 Industry（副业/现金）</text>
+  <rect x="440" y="90" width="330" height="72" rx="8" fill="#fff" stroke="#bfe3cd"/>
+  <text x="452" y="114" font-size="13.5" font-weight="700" fill="#0d2240">机器视觉质检系统</text>
+  <text x="452" y="133" font-size="12" fill="#41506a">产线缺陷检测，已超 40 次部署</text>
+  <text x="452" y="151" font-size="12" fill="#41506a">把太空成像技术「下放」到工厂</text>
+  <rect x="440" y="170" width="330" height="92" rx="8" fill="#fff" stroke="#bfe3cd"/>
+  <text x="452" y="194" font-size="13.5" font-weight="700" fill="#0d2240">Hydra 模块化视觉系统（新）</text>
+  <text x="452" y="213" font-size="12" fill="#41506a">高光谱扫描 + AI/ML 实时识别缺陷</text>
+  <text x="452" y="231" font-size="12" fill="#41506a">公司称可缩短操作时间最多 80%</text>
+  <text x="452" y="249" font-size="12" fill="#9a6b00">（公司说法，商业化刚起步）</text>
+  <rect x="440" y="270" width="330" height="52" rx="8" fill="#fff" stroke="#bfe3cd"/>
+  <text x="452" y="292" font-size="13.5" font-weight="700" fill="#0d2240">应用行业</text>
+  <text x="452" y="311" font-size="12" fill="#41506a">汽车、食品等多行业产线</text>
+</svg>
+<figcaption>两段业务共用同一套底层能力（光学成像 + 图像处理）。太空段决定故事高度，工业段提供更可重复的现金。<span class="src s-star">★</span> FY2024 年报；Hydra「提效 80%」为<span class="src s-claim" style="background:#fff3da;color:#9a6b00;padding:1px 6px;border-radius:5px;font-weight:700">公司说法</span>。</figcaption>
+</figure>
+
+<h3>太空段：卫星的「眼睛」</h3>
+<p>一颗对地观测卫星，本质上就是「一台相机 + 一个能让它待在太空的平台」。平台（供电、姿态控制、通信）通常由别的公司造；而那台决定「能看多清」的相机/望远镜，正是 Scanway 的活儿。望远镜口径越大，从同样高度看地面就越清晰——这也是为什么公司反复强调「造越来越大的望远镜」：它正在给德国 Marble Imaging 造一台口径是 EagleEye 两倍多的望远镜，目标是从 500 公里轨道分辨出地面 1 米以下的细节 <span class="src s-star">★</span>。</p>
+<p>这里值得多停一秒，理解 EagleEye 和 Ariane 6 这两件事为什么对一家小公司这么重要。EagleEye 是波兰本土联合体造的、迄今最先进的微卫星，Scanway 在其中扮演「光学仪器供应商」的角色，配套的是波兰最大的卫星望远镜。即便这颗卫星后来因为联合体牵头方（Creotech）通报的双向通信中断、在轨工作 8 天后失联，导致望远镜没能在轨完整验证——但「造出迄今最大的望远镜、地面测试全部通过、并确认入轨」这件事本身，已经让公司攒下了宝贵的工程经验，公司说它正基于此为德国伙伴造一台大约 2-3 倍体量的望远镜 <span class="src s-star">★</span>。而 Ariane 6 是欧洲时隔多年重新夺回「自主把载荷送上轨道」能力的标志性火箭，Scanway 的相机拍下了它首飞的画面——这相当于在欧洲航天最受瞩目的舞台中央，挂上了自己的招牌。对一家要靠「信任」做生意的供应商而言，这种曝光的价值远超合同金额本身。</p>
+<p>除了「看地球」，它还在往两个新方向延伸：一是<b>看月球</b>——给美国上市公司 Intuitive Machines 造月面测绘望远镜，计划随 2026 年的登月任务上天，这会是「第一台参与月球探测的波兰商业望远镜」<span class="src s-star">★</span>；二是<b>国防</b>——给波兰 WB 集团旗下 Flytronic 开发无人机用的光电观测头，并和波兰-芬兰的雷达卫星巨头 ICEYE 签了合作备忘录。要强调的是，这两个新方向目前都还处在「故事的早期」：月球望远镜尚未发射、国防量产尚未落定，它们更多是「未来期权」，而不是当下的稳定收入。</p>
+
+<h3>工业段：把太空技术「下放」到工厂</h3>
+<p>同样是「让机器看清东西」，把镜头从太空对准工厂产线，就成了机器视觉质检。Scanway 累计在客户产线上做过 40 多次部署，2024 年又推出了新的模块化系统 Hydra——用高光谱扫描加机器学习，实时发现产品瑕疵。这块业务规模不大，但比太空项目更接近「可重复销售」，是公司现金流里相对稳的一块。</p>
+
+<!-- 3 行业怎么运转 -->
+<h2><span class="num">3</span>它所在的行业先怎么运转</h2>
+<p>要懂 Scanway，得先懂「小卫星」这条产业链是怎么分工的。过去发一颗卫星动辄上亿美元、好几年，是大国和巨头的游戏；过去十几年，卫星越做越小、越做越便宜，催生了一条高度分工的供应链。</p>
+
+<figure>
+<svg viewBox="0 0 820 230" role="img" aria-label="小卫星价值链">
+  <rect x="0" y="0" width="820" height="230" fill="#fff"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2240">小卫星价值链：Scanway 站在「有效载荷」环节</text>
+  <!-- chain boxes -->
+  <g font-size="12.5" fill="#0d2240">
+    <rect x="20" y="70" width="120" height="70" rx="9" fill="#f2f6fc" stroke="#c9d6ea"/>
+    <text x="80" y="100" text-anchor="middle" font-weight="700">平台/总线</text>
+    <text x="80" y="120" text-anchor="middle" font-size="11" fill="#566">供电·姿控·通信</text>
+    <rect x="170" y="58" width="130" height="94" rx="9" fill="#eef5ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="235" y="92" text-anchor="middle" font-weight="800" fill="#1457b8">有效载荷</text>
+    <text x="235" y="112" text-anchor="middle" font-size="11" fill="#1457b8">光学仪器/相机</text>
+    <text x="235" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#c0392b">← Scanway 在这</text>
+    <rect x="330" y="70" width="120" height="70" rx="9" fill="#f2f6fc" stroke="#c9d6ea"/>
+    <text x="390" y="100" text-anchor="middle" font-weight="700">系统集成</text>
+    <text x="390" y="120" text-anchor="middle" font-size="11" fill="#566">总装·测试</text>
+    <rect x="480" y="70" width="110" height="70" rx="9" fill="#f2f6fc" stroke="#c9d6ea"/>
+    <text x="535" y="100" text-anchor="middle" font-weight="700">发射</text>
+    <text x="535" y="120" text-anchor="middle" font-size="11" fill="#566">火箭运载</text>
+    <rect x="620" y="58" width="180" height="94" rx="9" fill="#f1faf4" stroke="#1a8f5a"/>
+    <text x="710" y="88" text-anchor="middle" font-weight="700" fill="#1a8f5a">数据 + 应用</text>
+    <text x="710" y="108" text-anchor="middle" font-size="11" fill="#566">图像处理·分析·售卖</text>
+    <text x="710" y="128" text-anchor="middle" font-size="11" fill="#c0392b">Scanway 想往这延伸→</text>
+  </g>
+  <g stroke="#9fb4d4" stroke-width="2" marker-end="url(#ar)">
+    <line x1="140" y1="105" x2="168" y2="105"/>
+    <line x1="300" y1="105" x2="328" y2="105"/>
+    <line x1="450" y1="105" x2="478" y2="105"/>
+    <line x1="590" y1="105" x2="618" y2="105"/>
+  </g>
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9fb4d4"/></marker></defs>
+</svg>
+<figcaption>Scanway 当前主营在「有效载荷—光学仪器」这一环；战略上想从「卖仪器」向右延伸到「卖数据/分析」，吃下更高附加值。<span class="src s-star">★</span> FY2024 年报战略章节。</figcaption>
+</figure>
+
+<p>这条链上，最难、最值钱、也最考验积累的环节之一就是<b>光学有效载荷</b>。为什么难？我们用大白话拆一下。一台卫星望远镜在它的一生里要经历三道地狱关：第一关是<b>发射</b>，火箭升空时的剧烈震动和过载，足以把没设计好的镜片震裂、把镜筒震歪；第二关是<b>太空环境</b>，一面朝阳一面背阴，温差可能上百度，材料热胀冷缩会让光路漂移，而真空又让常规的散热方式失效；第三关是<b>精度</b>，它要在几百公里高空，依然把镜片之间的相对位置控制在微米级——头发丝直径的几十分之一——否则成像就糊了。要同时过这三关，靠的不是买现成零件拼装，而是光学、机械、电子、热控、软件揉在一起的「光机电一体化」工程经验。</p>
+<p>这就解释了为什么这个环节有天然壁垒：经验是靠一次次真实任务攒出来的。一家公司一旦有了「上过天、而且能用」的飞行履历（flight heritage），它在客户眼里的可信度会陡然上一个台阶，后来者很难靠低价在短期内追上——因为客户不敢拿一次几千万、且无法返修的太空任务，去赌一个没飞过的供应商。Scanway 在 EagleEye 和 Ariane 6 上积累的，正是这种「履历资产」。</p>
+<p>这也是 Scanway 给自己讲的故事核心：作为<b>波兰唯一/领先</b>的小卫星光学仪器供应商，它踩中了三个同时发生的趋势——欧洲要在航天上摆脱对外依赖（主权化）、各国国防预算上天（2023 年军用航天预算首次超过民用，达 50.2% <span class="src s-star">★</span>）、以及未来十年大量任务会以「星座」（一次发好几颗到几十颗同款卫星）形式出现。</p>
+<p>这里要专门讲讲<b>星座经济学</b>，因为它对 Scanway 的意义被很多人低估了。传统上，每颗科学卫星都是「独一无二的艺术品」，从头设计、单台制造，成本和周期都难压。但星座不一样：你只要把<b>第一颗</b>的光学方案做出来、验证好，后面几颗、几十颗就是「复制 + 微调」，制造速度大幅加快、单台成本下降、而且能给工厂带来<b>稳定且可预测的重复订单</b>。对一家长期被「项目太零散、季度收入忽高忽低」困扰的公司来说，星座几乎是救命的方向——它能把「一锤子买卖」变成「细水长流」。公司明确说，未来十年约 <b>70% 的航天任务</b>会以星座形式实现 <span class="src s-star">★</span>，这是它把战略重心往星座倾斜的底层逻辑。</p>
+
+<!-- 4 怎么赚钱 -->
+<h2><span class="num">4</span>它怎么赚钱</h2>
+<p>这是理解 Scanway 财务脾气的关键。它<b>不是订阅制软件公司</b>，赚的是「项目里程碑」的钱：和客户签一个造望远镜/相机的合同，按设计、制造、交付、测试等节点分批确认收入。这种模式有三个直接后果：</p>
+<ul class="clean">
+  <li><b>收入很「颠」</b>：某个季度撞上交付里程碑，收入就高；下个季度在做研发、没节点，收入就低。管理层在年报里自己承认：「季度收入波动高度依赖各项目里程碑」<span class="src s-star">★</span>。</li>
+  <li><b>研发前置、回款滞后</b>：要先投入大量 R&D 和产能去把第一台做出来，钱花在前面，收入确认和现金回收都在后面——这正是经营现金流为负、还要靠融资的根因。</li>
+  <li><b>钱有三个来源拼起来</b>：商业合同（如 Nara Space、Marble）+ ESA 等机构资金 + 公共/国家航天项目（波兰提高了对 ESA 的会费、还有欧盟 KPO 复苏基金）。公司刻意做这种「三源分散」，以降低单一来源风险 <span class="src s-star">★</span>。</li>
+</ul>
+<p>为什么经营现金流会长期为负、还要不停融资？把上面三点连起来就清楚了：项目制公司必须<b>先花钱、后收钱</b>。它要先投入工程师工资、试制硬件、专用设备（这些就是利润表上的 R&D 和资产负债表上的 Capex），把一台从未存在过的望远镜从图纸变成实物；而合同收入要等到设计、制造、交付、测试这些里程碑一个个达成才能确认，现金回收往往还要再往后排。于是在「第一台还在烧钱、第二台还没放量」的扩张期，账面收入和实际现金之间存在一道时间差。这道时间差，就得用股权融资去填——这不是经营失败，而是这类早期硬件公司的典型形态；但它也意味着，<b>融资节奏一旦跟不上烧钱节奏，公司就会立刻紧张</b>。后面财务透视里你会看到，这正是 2026 年第一季度发生的事。</p>
+<p>还要提醒一个容易混淆的点：公司收入里有相当一部分带着「补贴/机构资金」的属性（ESA、公共项目）。这是好事——说明它的技术被权威机构认可、且不必完全靠商业市场养活；但它也意味着，<b>收入的「商业纯度」需要单独看</b>：有多少是市场化客户真金白银买单，有多少是项目资助。理解这家公司，不能只看营收总额，还要看它的构成。</p>
+
+<h3>它的四个战略方向（管理层视角，<span class="src s-star">★</span> FY2024 年报）</h3>
+<p>2024 年公司确立了四条并行的战略主线。把它们读懂，基本就掌握了 Scanway 未来几年要去哪：</p>
+<p><b>① 星座项目 + 造越来越大的望远镜。</b>这是前面星座经济学的落地。2024 年它签下的星座项目合同合计约 <b>€5.6M</b>，年底又扩大了和韩国 Nara Space 的订单——后者要做一个监测甲烷排放的对地观测星座，首批两颗卫星计划 2026 年带着 Scanway 的望远镜上天。另一条线是德国 Marble Imaging 的超高分辨率星座，口径是 EagleEye 的两倍多，目标做到 500 公里轨道下优于 1 米/像素。望远镜越大、分辨率越高、单台能卖的钱也越多——这是公司想往「高价值、可复制」方向走的明牌。</p>
+<p><b>② 加大国防投入。</b>逻辑很直接：钱在往这流。2023 年全球军用航天预算首次超过民用、占到 50.2%，而且是多年上升趋势。Scanway 选的是和最强的本土伙伴绑定——和波兰 WB 集团旗下的 Flytronic 签了执行协议，开发无人机观测头里的光电元件；又和运营全球最大雷达卫星星座的 ICEYE 签了合作备忘录，想把自己的光学能力和对方的雷达能力结合，做超高分辨率（至少 50 厘米/像素）的侦察方案。再加上为波兰国防部 PIAST 军用卫星星座供货光学仪器，国防正在成为它一条结构性增长线。不过要注意：Flytronic 目前还停在「测试通过后再谈量产」、ICEYE 还只是备忘录阶段——方向清楚，但兑现尚早。</p>
+<p><b>③ 月球探索。</b>公司判断未来十年会有 200 多次月球探索任务，其中大部分都需要相机系统，这是它跳出「只看地球（EO）」舒适区的新机会。2024 年 12 月，它拿下了美国 Nasdaq 上市公司 Intuitive Machines 的订单——IM 是史上第一家成功登月的私营公司。Scanway 要给它造一台月面测绘望远镜，计划 2026 年随任务上天，成为「第一台参与月球探测的波兰商业望远镜」。这是声望极高的里程碑，但请记住它的<b>商业体量</b>是数十万到数百万欧元级别，和 IM 与 NASA 之间那份 $4.82B 的大合同完全是两码事（这点我们在「误解」一节会专门拆）。</p>
+<p><b>④ 大型公共项目。</b>波兰提高了对 ESA 的会费、又有欧盟 KPO 复苏基金加持，使得波兰航天产业链能整体承接更大的系统级项目。Scanway 作为本土光学龙头，自然想分一杯羹。2024 年 4 月，它确认成为 ESA 选中的 CAMILA 项目（一个总值 <b>€51.9M</b> 的对地观测项目）八家推荐分包商之一，预计为至少两颗光学卫星准备望远镜、并参与数据处理与星座运营。再次提醒：€51.9M 是<b>整个项目</b>的盘子，不是 Scanway 的收入。</p>
+<p>这四条线背后还藏着一个更大的野心：公司反复强调要做<b>「完整的光学数据链」</b>——从图像采集，到处理、分析，再到基于数据做事件预测。换句话说，它不满足于只当一个「卖镜头的硬件商」，而想顺着价值链往「卖数据洞察」的高附加值方向爬。这个方向能不能成，是未来几年观察它的一条主线。</p>
+
+<figure>
+<svg viewBox="0 0 820 300" role="img" aria-label="收入与现金流向">
+  <rect x="0" y="0" width="820" height="300" fill="#fff"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2240">钱怎么进、怎么出</text>
+  <!-- inflows -->
+  <rect x="30" y="60" width="180" height="46" rx="8" fill="#f1faf4" stroke="#1a8f5a"/>
+  <text x="120" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a8f5a">商业合同收入</text>
+  <text x="120" y="97" text-anchor="middle" font-size="11" fill="#566">Nara/Marble/IM 等</text>
+  <rect x="30" y="118" width="180" height="46" rx="8" fill="#f1faf4" stroke="#1a8f5a"/>
+  <text x="120" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a8f5a">ESA / 机构资金</text>
+  <text x="120" y="155" text-anchor="middle" font-size="11" fill="#566">月球处理链 €500k 等</text>
+  <rect x="30" y="176" width="180" height="46" rx="8" fill="#f1faf4" stroke="#1a8f5a"/>
+  <text x="120" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a8f5a">公共/国家项目</text>
+  <text x="120" y="213" text-anchor="middle" font-size="11" fill="#566">PIAST、KPO 等</text>
+  <rect x="30" y="234" width="180" height="46" rx="8" fill="#fdf3d6" stroke="#b8860b"/>
+  <text x="120" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a6b00">股权融资（关键补给）</text>
+  <text x="120" y="271" text-anchor="middle" font-size="11" fill="#566">2025 增发 +25.6M</text>
+  <!-- center -->
+  <rect x="320" y="130" width="180" height="80" rx="12" fill="#0d2240"/>
+  <text x="410" y="165" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Scanway</text>
+  <text x="410" y="186" text-anchor="middle" font-size="11" fill="#9fbdec">项目里程碑确认</text>
+  <!-- outflows -->
+  <rect x="610" y="80" width="180" height="46" rx="8" fill="#fdf3f1" stroke="#c0392b"/>
+  <text x="700" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">R&D / 工程人力</text>
+  <text x="700" y="117" text-anchor="middle" font-size="11" fill="#566">把第一台做出来</text>
+  <rect x="610" y="138" width="180" height="46" rx="8" fill="#fdf3f1" stroke="#c0392b"/>
+  <text x="700" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">资本开支 Capex</text>
+  <text x="700" y="175" text-anchor="middle" font-size="11" fill="#566">≈营收 30%（2024）</text>
+  <rect x="610" y="196" width="180" height="46" rx="8" fill="#fdf3f1" stroke="#c0392b"/>
+  <text x="700" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">材料 / 试制硬件</text>
+  <text x="700" y="233" text-anchor="middle" font-size="11" fill="#566">单台定制</text>
+  <g stroke="#9fb4d4" stroke-width="2" marker-end="url(#ar2)">
+    <line x1="210" y1="83" x2="318" y2="150"/>
+    <line x1="210" y1="141" x2="318" y2="160"/>
+    <line x1="210" y1="199" x2="318" y2="175"/>
+    <line x1="210" y1="257" x2="318" y2="190"/>
+    <line x1="500" y1="160" x2="608" y2="103"/>
+    <line x1="500" y1="170" x2="608" y2="161"/>
+    <line x1="500" y1="182" x2="608" y2="219"/>
+  </g>
+  <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9fb4d4"/></marker></defs>
+</svg>
+<figcaption>这是一张「钱流」图，不是估值图。左侧四股资金进来，右侧三大开支出去；当经营性收入还盖不住投入时，<b>股权融资就成了关键补给线</b>。<span class="src s-calc">◆</span> Capex/营收=4,775/15,865≈30%（2024）。</figcaption>
+</figure>
+
+<!-- 5 客户为什么需要 -->
+<h2><span class="num">5</span>客户为什么可能需要它</h2>
+<p>客户买 Scanway，本质上买的是三样东西：<b>能上天且能用的光学仪器、欧洲本土供应链的安全感、以及一份「飞过」的履历背书</b>。对欧洲客户来说，与其依赖美国或亚洲供应商，不如用一个被 ESA 认可、产品已经在 Ariane 6 和 EagleEye 上飞过的本土伙伴。这种「主权 + 履历」的双重信任，是很难被低价对手快速取代的切换壁垒。</p>
+<p>这里的切换成本值得多说一句。太空任务有一个残酷的特点：<b>几乎没有「返修」的机会</b>。卫星一旦发射，你不可能派人上去拧螺丝；一台望远镜如果在轨出问题，整颗卫星的价值可能都打水漂。所以采购方在选光学供应商时，极度看重「这家有没有把同类产品送上过天、并且证明能用」。这就形成了一个对在位者有利的循环：飞过的履历 → 赢得新订单 → 又积累新的履历。Scanway 想做的，正是在欧洲小卫星光学这个细分赛道上，把这个循环尽早转起来。而它的风险也正在于此——一旦某个关键任务出现明显失败，对信任的反噬同样会很猛。这也是为什么 EagleEye 失联那件事，虽然责任在牵头方、且地面测试已通过，但仍是需要持续观察的一个变量。</p>
+
+<table>
+<thead><tr><th>客户/伙伴</th><th>用途</th><th>状态</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>Creotech（EagleEye/PIAST 联合体）</td><td>波兰最大卫星望远镜 / 军用 PIAST 星座光学仪器</td><td><span class="tag t-done">已交付/在执行</span></td><td><span class="src s-star">★</span></td></tr>
+<tr><td>Intuitive Machines（美·Nasdaq）</td><td>月面测绘望远镜，随 2026 登月任务</td><td><span class="tag t-infer">已签约/待发射</span></td><td><span class="src s-star">★</span></td></tr>
+<tr><td>Nara Space（韩）</td><td>甲烷监测对地观测仪器（星座，2026 H1 交付）</td><td><span class="tag t-infer">已签约</span></td><td><span class="src s-third">◇</span> ESPI</td></tr>
+<tr><td>Marble Imaging（德）</td><td>超高分辨率星座望远镜（口径 2× EagleEye）</td><td><span class="tag t-claim">在研</span></td><td><span class="src s-star">★</span></td></tr>
+<tr><td>ESA（欧洲航天局）</td><td>月球多光谱数据处理链 €500k；CAMILA 推荐分包</td><td><span class="tag t-infer">已签/谈判中</span></td><td><span class="src s-third">◇</span> ESPI 18/2025</td></tr>
+<tr><td>Flytronic / WB Group（波兰国防）</td><td>无人机光电观测头</td><td><span class="tag t-claim">执行协议/待商谈量产</span></td><td><span class="src s-star">★</span></td></tr>
+<tr><td>ICEYE（波-芬雷达卫星）</td><td>超高分辨率望远镜（光学+雷达互补）</td><td><span class="tag t-open">仅 MoU</span></td><td><span class="src s-star">★</span></td></tr>
+</tbody>
+</table>
+<p class="secnote">注意「状态」列的颜色：<b>绿=已交付、紫=已签约待执行、黄=在研、红=仅意向</b>。把它们混为一谈，是高估这家公司最常见的方式。</p>
+
+<!-- 6 发展到哪一步 -->
+<h2><span class="num">6</span>它现在发展到哪一步</h2>
+<p>Scanway 由创始人 Jędrzej Kowalewski 创立（他至今是董事长兼主要股东 <span class="src s-star">★</span>），从一个把太空成像技术商业化的团队起步，一步步爬到今天的位置。下面这条时间线，把「已发生」和「计划中」分开看：</p>
+
+<div class="timeline">
+  <div class="ev"><div class="yr">2023</div><div class="d">STAR VIBE 任务首次太空成像验证；10 月 11 日登陆 NewConnect（开盘 47.7 兹罗提）；在美国设立子公司 Scanway Space Corp（最小资本、暂无营收，依波兰会计法 art.58 不并表）。<span class="src s-star">★</span></div></div>
+  <div class="ev"><div class="yr">2024</div><div class="d">交付波兰史上最大卫星望远镜给 EagleEye 微卫星；为 Ariane 6 首飞提供相机系统（画面全球刷屏）；全年新增 9 个国际合作（美、韩、德、丹、芬）；签约星座项目合计 €5.6M；12 月拿下 Intuitive Machines 月球望远镜订单、扩大 Nara Space 订单。年末在手订单 17.14M 兹罗提（同比≈6×）。<span class="src s-star">★</span></div></div>
+  <div class="ev"><div class="yr">2025</div><div class="d">通过加速簿记（ABB）大额增发，募资约 2,560 万兹罗提；与 ESA 签月球图像处理链合同 €500k；NarSha 项目完成飞行测试；通过 2026–2028 发展战略；12 月 ESA 决定为第二台月球光学仪器锁定 ≈€3.3M 融资。<span class="src s-third">◇</span> ESPI</div></div>
+  <div class="ev"><div class="yr">2026</div><div class="d">1 月 PIAST 星座望远镜相机激活、与美国公司新签光学合作；3 月 27 日<b>从 NewConnect 转板登陆 GPW 主板</b>；计划随 Intuitive Machines 任务把望远镜送上月球轨道；5 月再启新一轮增资。Q1 营收 3.8M（+29% YoY）。<span class="src s-third">◇</span></div></div>
+</div>
+<p>从这条线还能看出一个清晰的「加速度」：2023 年它还只是个刚上市、靠 STAR VIBE 验证概念的小公司；2024 年突然在国际舞台上密集出成果，一年新增 9 个跨国合作，订单簿从 290 万兹罗提暴涨到 1,714 万；2025 年则把重心转向「补血」——通过大额增发把弹药备足，同时把月球、ESA、星座几条线往前推；2026 年初完成了象征意义极强的「转主板」，把自己从 NewConnect（波兰的中小企业/另类交易市场）搬到了 GPW 主板（面向更广泛机构投资者的正式市场）。这套节奏本身，讲的就是一个「从技术验证走向资本化扩张」的故事。</p>
+<p>读这条线，请把握一个分寸：<b>「上过天、能用」的，目前主要是对地观测和火箭相机；月球望远镜还没发射，星座大多在研或刚签约</b>。公司确实在快速扩张合作网络，但很多最吸引眼球的项目（月球、国防量产、星座放量）都还在「计划/在研」阶段，尚未转化为持续收入。换句话说，<b>过去两年它兑现的是「能力」与「订单」，接下来几年要兑现的是「交付」与「现金」</b>——后者才是更难、也更能说明问题的一关。</p>
+
+<!-- 7 误解 -->
+<h2><span class="num">7</span>看它时最容易误解什么</h2>
+<p>这一节最重要。围绕 Scanway 的叙事里有几个特别容易让人「数字幻觉」的坑：</p>
+
+<div class="twocol">
+  <div class="panel myth"><h4>误解 ①</h4><p>「Scanway 拿了 48.2 亿美元的 NASA 月球大单！」</p></div>
+  <div class="panel real"><h4>真相</h4><p>那 <b>$4.82B 是 Intuitive Machines 与 NASA 的合同</b> <span class="src s-star">★</span>，不是 Scanway 的收入。Scanway 只是给 IM 供一台望远镜，自己的合同规模是数十万到数百万欧元级别。</p></div>
+</div>
+<div class="twocol">
+  <div class="panel myth"><h4>误解 ②</h4><p>「CAMILA 项目 5,190 万欧元，Scanway 中标了！」</p></div>
+  <div class="panel real"><h4>真相</h4><p><b>€51.9M 是整个 ESA 项目总值</b> <span class="src s-star">★</span>。Scanway 只是 8 家「推荐分包商」之一，负责其中≥2 颗卫星的望远镜，且当时仍在谈执行合同。它的实际份额是其中一小块。</p></div>
+</div>
+<div class="twocol">
+  <div class="panel myth"><h4>误解 ③</h4><p>「2024 营收 1,587 万、2025 营收 2,124 万，增长真快。」</p></div>
+  <div class="panel real"><h4>真相</h4><p>这里有<b>两套口径</b>，现已用一手财报核实 <span class="src s-star">★</span>：财报「净销售及等同项」2024=1,587 万里，<b>有 448 万是「自用产成品制造成本」（资本化自有工作），并非对外销售</b>；真正对外产品销售只有 <b>1,151 万</b>。这是波兰会计法比较变体的列示方式（见 9.5）。公司 PR 口径下 2025 是「+80% 至 2,140 万」（基数用纯销售）。<b>两个都对，只是口径不同——看到数字先问口径。</b></p></div>
+</div>
+<div class="twocol">
+  <div class="panel myth"><h4>误解 ④</h4><p>「技术能上月球，说明商业已经成功。」</p></div>
+  <div class="panel real"><h4>真相</h4><p>技术相关性 ≠ 商业证明。能造、能飞，是「能不能做」的层级；谁付钱、能否规模化、现金能否自立，是另外几层证据。Scanway 目前清楚地停在前几层。</p></div>
+</div>
+
+<p>为什么这些误解特别容易发生？因为太空题材天然「自带放大镜」：月球、NASA、ESA、几十亿美元这些词，会让人下意识把「相关」当成「拥有」。一家公司只要出现在新闻稿同一句话里，就容易被误读成那笔钱的受益者。破解的方法只有一个——<b>每看到一个大数字，先问三句话</b>：这笔钱是谁和谁签的？Scanway 在里面具体负责哪一小块？它自己实际能确认多少收入？把这三句问完，绝大多数「太空暴富」叙事都会回到真实的量级。</p>
+<p>另一个常见误区是把「公司说法」直接当「已验证事实」。比如工业段 Hydra「可缩短操作时间最多 80%」、月球任务的商业前景、星座放量的节奏——这些大多来自公司自己的表述，方向可能没错，但在独立证据出现之前，应该挂上「公司说法」「在研」「待确认」的标签，而不是写进「已实现」的账本。本文前面那张客户表用了四种颜色来区分状态，就是为了帮你时刻保持这种分寸感。</p>
+<p>记住一句可复述的话：<b>「Scanway 是一个有真实飞行履历、但收入零散、靠融资扩张的早期太空光学公司——不是一个已经拿到几十亿大单的赢家。」</b>这句话既不贬低它的技术成色，也不神化它的商业现状，是看这家公司最稳的「锚」。</p>
+
+<!-- 8 证据 -->
+<h2><span class="num">8</span>接下来要真正懂它，该补哪些证据</h2>
+<p>这一节不导向买卖，只列「要看懂它，下一步该盯什么」：</p>
+<ul class="checklist">
+  <li>完整合并财务报表（FY2025 SRR + 报表附件）：分段营收拆分、单一客户是否>10%、关联方交易、应收账龄。</li>
+  <li>「纯销售收入」与「净销售及等同项」的官方对账——确认那 ~3.8M 差额到底是什么。</li>
+  <li>EBITDA 口径之争：公司 PR 的「正 ~100 万」与数据库口径「-190 万」差在哪（调整项？SBC？一次性？）。</li>
+  <li>现金跑道：在 Q1'26 单季烧 ~1,200 万的速度下，2026 年 5 月这轮增资规模和到账时点。</li>
+  <li>里程碑兑现：月球望远镜是否如期发射、Nara Space 星座是否如期 2026 H1 交付、CAMILA 执行合同是否签成。</li>
+  <li>工业段 Hydra 的真实订单——「商业化刚起步」能否变成可重复收入。</li>
+</ul>
+
+<p>把这份清单和前面的故事连起来，你会发现它们其实在回答同一个问题：<b>「能力」已经被证明了，接下来要被证明的是「能不能把能力变成持续的现金」</b>。月球望远镜能否如期发射、星座订单能否如期交付、工业段 Hydra 能否变成可重复销售、以及最现实的——账上的钱够不够撑到下一笔收入进来。这些都不是技术问题，而是执行和资本问题。盯住它们，比盯任何一条吸睛的太空新闻都更能让你真正看懂这家公司的走向。</p>
+
+<div class="callout blue"><b>到这里，公司科普部分结束。</b>你应该已经能向别人讲清楚：Scanway 卖什么、行业怎么转、钱怎么赚、走到哪步、哪些数字被误读。下面是合并进来的<b>财务透视</b>，它属于「理解经营阶段」的上下文——<b>不含估值、不含买卖结论</b>，那是另一个独立的环节。</div>
+
+<!-- ============ 财务透视（合并） ============ -->
+<h2><span class="num">9</span>财务透视（运营上下文 · 非估值）</h2>
+<p class="secnote">方法来自 listed-company-financial-research：每个数字带来源标注。本节只描述经营事实，<b>不做估值、不给买卖判断</b>。</p>
+<div class="legend">
+  <span><span class="src s-star">★</span> 公司官方 filing 直接披露</span>
+  <span><span class="src s-calc">◆</span> 公式计算</span>
+  <span><span class="src s-third">◇</span> 第三方/数据库</span>
+  <span><span class="src s-infer">▽</span> 推算</span>
+  <span><span class="src s-warn">⚠</span> 存在矛盾待核</span>
+</div>
+<div class="callout"><b>单位</b>：PLN（兹罗提），tys.=千；1 EUR≈4.31 PLN（<span class="src s-star">★</span> 2024-12-31 NBP）。<br><b>口径警示</b>：2024 及以前为<b>母公司单体</b>（美国子公司依 art.58 豁免合并，无营收 <span class="src s-star">★</span>）；<b>2025 起为合并报表</b>，YoY 含合并口径跳变。</div>
+
+<h3>9.1 利润表（tys. PLN）</h3>
+<table>
+<thead><tr><th>项目</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">Q1'26</th></tr></thead>
+<tbody>
+<tr><td>营收（净销售+等同项）</td><td class="num">2,165 <span class="src s-third">◇</span></td><td class="num">12,322 <span class="src s-star">★</span></td><td class="num">15,865 <span class="src s-star">★</span></td><td class="num">21,243 <span class="src s-third">◇</span></td><td class="num">3,800 <span class="src s-third">◇</span></td></tr>
+<tr><td>营业成本</td><td class="num">—</td><td class="num">15,478 <span class="src s-star">★</span></td><td class="num">17,822 <span class="src s-star">★</span></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>销售亏损 C（A−B）</td><td class="num">—</td><td class="num">-3,156 <span class="src s-star">★</span></td><td class="num">-1,958 <span class="src s-star">★</span></td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td><b>营业利润 F</b></td><td class="num">—</td><td class="num">-1,643 <span class="src s-star">★</span></td><td class="num">-1,467 <span class="src s-star">★</span></td><td class="num">-5,397 <span class="src s-third">◇</span></td><td class="num">—</td></tr>
+<tr><td>EBITDA</td><td class="num">444 <span class="src s-third">◇</span></td><td class="num">-1,492 <span class="src s-third">◇</span></td><td class="num">-181 <span class="src s-calc">◆</span></td><td class="num">-1,934单 / +2,200合 <span class="src s-warn">⚠</span></td><td class="num">—</td></tr>
+<tr><td><b>净利润</b></td><td class="num">269 <span class="src s-third">◇</span></td><td class="num">-1,671 <span class="src s-star">★</span></td><td class="num">-1,772 <span class="src s-star">★</span></td><td class="num">-1,800合 <span class="src s-third">◇</span></td><td class="num">—</td></tr>
+</tbody>
+</table>
+<p class="secnote">「销售亏损 C」=核心销售业务盈亏；「营业利润 F」=再计入其他营业损益（含<b>政府补贴 Dotacje</b> 2024=545k、2023=1,176k <span class="src s-star">★</span>）后的结果。EBITDA 2024 = F(-1,467)+折旧(1,285)=<b>-182</b> <span class="src s-calc">◆</span>（≈数据库-181）。<br><span class="src s-warn">⚠</span> <b>EBITDA 矛盾已解</b>：「-1,934」是 2025 <b>单体（波兰会计法）</b>口径；公司 PR 的「正~1,000」对应 2025 <b>合并（IFRS/MSR）</b>口径，合并 EBITDA 实为 <b>+2.2M</b>、净亏 <b>-1.8M</b>（含 1.3M 激励计划计提）<span class="src s-third">◇</span> bankier。「单」=单体、「合」=合并。准则差异见 9.7。</p>
+
+<h3>9.2 资产负债表（期末，tys. PLN）</h3>
+<table>
+<thead><tr><th>项目</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">Q1'26</th></tr></thead>
+<tbody>
+<tr><td>总资产</td><td class="num">25,587 <span class="src s-star">★</span></td><td class="num">27,761 <span class="src s-star">★</span></td><td class="num">54,573 <span class="src s-third">◇</span></td><td class="num">48,112 <span class="src s-third">◇</span></td></tr>
+<tr><td>股东权益</td><td class="num">17,252 <span class="src s-star">★</span></td><td class="num">18,726 <span class="src s-star">★</span></td><td class="num"><b>44,235</b> <span class="src s-third">◇</span></td><td class="num">40,132 <span class="src s-third">◇</span></td></tr>
+<tr><td>现金</td><td class="num">4,369 <span class="src s-star">★</span></td><td class="num"><b>1,142</b> <span class="src s-star">★</span></td><td class="num"><b>25,515</b> <span class="src s-third">◇</span></td><td class="num"><b>13,476</b> <span class="src s-third">◇</span></td></tr>
+<tr><td>总负债</td><td class="num">8,335 <span class="src s-star">★</span></td><td class="num">9,035 <span class="src s-star">★</span></td><td class="num">10,338 <span class="src s-third">◇</span></td><td class="num">7,980 <span class="src s-third">◇</span></td></tr>
+<tr><td>其中长期借款</td><td class="num">0 <span class="src s-third">◇</span></td><td class="num">0 <span class="src s-third">◇</span></td><td class="num">1,825 <span class="src s-third">◇</span></td><td class="num">2,040 <span class="src s-third">◇</span></td></tr>
+</tbody>
+</table>
+<p class="secnote">权益从 2024 的 18,726 跃升至 2025 的 44,235，主要来自股权增发（见现金流融资项）。债务极低——这是一家<b>靠股权而非债务</b>融资的公司。</p>
+
+<h3>9.3 现金流（tys. PLN · <span class="src s-third">◇</span> biznesradar）</h3>
+<table>
+<thead><tr><th>项目</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">Q1'26</th></tr></thead>
+<tbody>
+<tr><td>经营 CF</td><td class="num">215</td><td class="num"><b>-1,693</b></td><td class="num">3,410</td><td class="num"><b>-6,077</b></td></tr>
+<tr><td>投资 CF</td><td class="num">-6,408</td><td class="num">-4,775</td><td class="num">-4,640</td><td class="num">-5,822</td></tr>
+<tr><td>Capex</td><td class="num">6,408</td><td class="num">4,775</td><td class="num">4,664</td><td class="num">5,846</td></tr>
+<tr><td>融资 CF</td><td class="num">10,496</td><td class="num">3,241</td><td class="num"><b>25,603</b></td><td class="num">25,107</td></tr>
+<tr><td>现金净变动</td><td class="num">4,303</td><td class="num">-3,227</td><td class="num">24,373</td><td class="num">13,208</td></tr>
+</tbody>
+</table>
+
+<h3>9.4 按业务分部的收入（Space vs Industry）</h3>
+<p class="secnote">注意准则限制：波兰会计法（单体报告）<b>不强制 IFRS 8 式分部损益表</b>，因此官方只在附注披露<b>分部「收入」</b>（按产品/服务的实物与地域结构），<b>没有</b>分部到营业利润的成本拆分。下表是纯外部产品+服务销售（不含 4.48M 自用产成品资本化），来自 FY2024 财报附注 2.1 <span class="src s-star">★</span>。</p>
+<table>
+<thead><tr><th>分部（纯产品+服务销售）</th><th class="num">2023</th><th class="num">占比</th><th class="num">2024</th><th class="num">占比</th><th class="num">变化</th></tr></thead>
+<tbody>
+<tr><td><b>SPACE 太空段</b>（≈100% 出口）</td><td class="num">455 <span class="src s-star">★</span></td><td class="num">8%</td><td class="num"><b>9,651</b> <span class="src s-star">★</span></td><td class="num">84%</td><td class="num">≈ +21×</td></tr>
+<tr><td><b>INDUSTRY 工业段</b></td><td class="num">4,993 <span class="src s-calc">◆</span></td><td class="num">92%</td><td class="num">1,862 <span class="src s-star">★</span></td><td class="num">16%</td><td class="num">-63%</td></tr>
+<tr><td>合计（产品+服务）</td><td class="num">5,448 <span class="src s-star">★</span></td><td class="num">100%</td><td class="num">11,513 <span class="src s-star">★</span></td><td class="num">100%</td><td class="num">+111%</td></tr>
+</tbody>
+</table>
+<div class="callout"><b>这是全篇最重要的财务事实之一</b>：仅一年时间，Scanway 从一家「以工业机器视觉为主、太空是小副业」的公司，<b>彻底翻转</b>为「太空为主」的公司。SPACE 收入从 0.46M 飙到 9.65M（约 21 倍），而 INDUSTRY 收入反而从 5.21M 降到 1.86M。且太空段几乎 100% 来自<b>出口</b>（Nara Space、Marble Imaging 等海外客户），本土收入主要来自工业段。这意味着：<b>公司当下的增长几乎全押在出口型、项目制的太空合同上</b>——增长性强，但集中度与波动性也同步上升。</div>
+
+<h3>9.5 损益表明细（波兰会计法·比较变体 wariant porównawczy，tys. PLN）</h3>
+<p class="secnote">来自 FY2024 财报「Rachunek zysków i strat」<span class="src s-star">★</span>。波兰比较变体的特点：把<b>「自用产成品制造成本」</b>和<b>「在产品存货变动」</b>放进收入侧（与 IFRS/US GAAP 不同），这正是「营收两套数字」的根因。</p>
+<table>
+<thead><tr><th>项目</th><th class="num">2024</th><th class="num">2023</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><b>A 净销售及等同项</b></td><td class="num">15,865</td><td class="num">12,322</td><td>对外宣传/数据库常用此行</td></tr>
+<tr><td>　I 产品销售（纯对外）</td><td class="num"><b>11,513</b></td><td class="num">5,448</td><td>真正的外部销售 <span class="src s-star">★</span></td></tr>
+<tr><td>　II 在产品存货变动</td><td class="num">-160</td><td class="num">909</td><td>非现金</td></tr>
+<tr><td>　III 自用产成品制造成本</td><td class="num"><b>4,478</b></td><td class="num">5,955</td><td>⚠ 资本化自有工作，非销售</td></tr>
+<tr><td>　IV 商品销售</td><td class="num">34</td><td class="num">10</td><td></td></tr>
+<tr><td><b>B 营业成本</b></td><td class="num">17,822</td><td class="num">15,478</td><td></td></tr>
+<tr><td>　折旧摊销</td><td class="num">1,285</td><td class="num">753</td><td>其中无形 1,075 <span class="src s-star">★</span></td></tr>
+<tr><td>　材料与能源</td><td class="num">2,543</td><td class="num">4,391</td><td></td></tr>
+<tr><td>　外购服务</td><td class="num">5,608</td><td class="num">3,408</td><td></td></tr>
+<tr><td>　<b>工资</b></td><td class="num"><b>6,509</b></td><td class="num">5,352</td><td>最大单项成本</td></tr>
+<tr><td>　社保及福利</td><td class="num">1,377</td><td class="num">1,159</td><td></td></tr>
+<tr><td><b>C 销售亏损（A−B）</b></td><td class="num">-1,958</td><td class="num">-3,156</td><td></td></tr>
+<tr><td>D 其他营业收入</td><td class="num">564</td><td class="num">1,520</td><td>其中<b>补贴 545</b>（2023:1,176）</td></tr>
+<tr><td>E 其他营业成本</td><td class="num">73</td><td class="num">8</td><td></td></tr>
+<tr><td><b>F 营业利润</b></td><td class="num">-1,467</td><td class="num">-1,643</td><td></td></tr>
+<tr><td>H 财务费用</td><td class="num">133</td><td class="num">27</td><td>利息 43</td></tr>
+<tr><td>I 税前利润</td><td class="num">-1,600</td><td class="num">-1,671</td><td></td></tr>
+<tr><td>J 所得税</td><td class="num">172</td><td class="num">0</td><td></td></tr>
+<tr><td><b>L 净利润</b></td><td class="num"><b>-1,772</b></td><td class="num">-1,671</td><td></td></tr>
+</tbody>
+</table>
+<p class="secnote"><b>读这张表的三个要点</b>：① 真正对外销售 2024 仅 11.5M，「15.9M」里有 4.5M 是把自己研发制造的资产<b>资本化</b>当成收入侧列示；② 工资 6.5M 是最大成本，叠加员工 52 人（R&D 占 36）<span class="src s-star">★</span>，是一家典型的<b>工程师驱动</b>公司；③ 政府补贴 0.5M 计入营业外收入——收入的「商业纯度」需单独看。</p>
+
+<h3>9.6 现金流量表明细（间接法 metoda pośrednia，tys. PLN）</h3>
+<p class="secnote">来自 FY2024 财报「Rachunek przepływów pieniężnych」<span class="src s-star">★</span>。间接法从净利润出发逐项调整。</p>
+<table>
+<thead><tr><th>项目</th><th class="num">2024</th><th class="num">2023</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>净利润</td><td class="num">-1,772</td><td class="num">-1,671</td><td></td></tr>
+<tr><td>+ 折旧摊销</td><td class="num">1,285</td><td class="num">753</td><td>非现金加回</td></tr>
+<tr><td>± 准备金/存货/应收/应付变动</td><td class="num">+1,197</td><td class="num">-380</td><td></td></tr>
+<tr><td>± 递延项目变动</td><td class="num">-2,048</td><td class="num">+1,401</td><td>2024 主要拖累</td></tr>
+<tr><td><b>A 经营活动 CF</b></td><td class="num"><b>-1,694</b></td><td class="num">+297</td><td>2024 转负 <span class="src s-star">★</span></td></tr>
+<tr><td>　购置无形+有形资产（Capex）</td><td class="num">-4,775</td><td class="num">-6,490</td><td>含大额无形资本化</td></tr>
+<tr><td><b>B 投资活动 CF</b></td><td class="num"><b>-4,775</b></td><td class="num">-6,491</td><td>连年净流出 <span class="src s-star">★</span></td></tr>
+<tr><td>　股权增发净流入</td><td class="num">+3,246</td><td class="num">+10,499</td><td>主要补给</td></tr>
+<tr><td>　借款流入 / 偿还</td><td class="num">+750 / -750</td><td class="num">0</td><td></td></tr>
+<tr><td><b>C 融资活动 CF</b></td><td class="num"><b>+3,242</b></td><td class="num">+10,496</td><td>靠股权 <span class="src s-star">★</span></td></tr>
+<tr><td><b>D 现金净变动</b></td><td class="num"><b>-3,227</b></td><td class="num">+4,303</td><td></td></tr>
+<tr><td>期末现金</td><td class="num">1,142</td><td class="num">4,369</td><td><span class="src s-star">★</span></td></tr>
+</tbody>
+</table>
+<p class="secnote"><b>现金流的本质</b>：经营造血为负（-1.7M）、投资持续流出（-4.8M，几乎全是资本化的无形+有形资产），全靠股权融资（+3.2M）填——但 2024 这一年融资没能完全覆盖，现金从 4.37M 掉到 1.14M。<b>这是「先重投入、后慢回收」硬件公司的典型现金画像</b>，也预示了 2025 必须大额增发、2026 Q1 再度告急。</p>
+
+<h3>9.7 会计准则分类（重要：发生过准则切换）</h3>
+<ul class="clean">
+<li><b>2024 及以前（单体报告）= 波兰会计法 UoR</b>（Ustawa o rachunkowości 1994）<span class="src s-star">★</span>。损益表用<b>比较变体（wariant porównawczy）</b>，故有「自用产成品制造成本/在产品存货变动」计入收入侧——这是波兰 GAAP 特有，跨准则对比时务必还原为纯销售。</li>
+<li><b>长期合同收入</b>：采用波兰<b>国家会计准则第 3 号（KSR 3）「未完成长期合同」</b><span class="src s-star">★</span>，类似完工百分比法——意味着收入确认依赖管理层对合同进度/总成本的估计，存在主观性。</li>
+<li><b>借用 IFRS 填空</b>：波兰 GAAP 对股权激励无规定，公司据 art.10 ust.3 <b>援引 IFRS 2（MSSF 2）股份支付</b><span class="src s-star">★</span>；减值测试参照 <b>IAS 36（MSR 36）</b>。这正是 2025 出现「1.3M 激励计划计提」的准则依据。</li>
+<li>🔴 <b>2025 起（合并报告）= 国际准则 IFRS / MSR</b><span class="src s-third">◇</span>（parkiet「SRR/2025… sporządzonych wg MSR」）。<b>准则从波兰 GAAP 切换到 IFRS</b>，叠加「单体→合并」范围变化，使 2024↔2025 的多项数字<b>不可直接比较</b>——这是看它跨年数据时最大的陷阱。同一年（2025）单体 EBITDA -1.9M 与合并 IFRS EBITDA +2.2M 同时存在，根因即在此。</li>
+<li><b>关联方交易 2024 = 无</b>（"Pozycja nie występuje"）<span class="src s-star">★</span>；美国子公司 Scanway Space Corp 无运营、依 art.56 豁免合并。（注：ESPI 里的 MAR 第19条交易是董监高个人买卖股票，非公司关联交易。）</li>
+</ul>
+
+<h3>9.8 经营事实清单（红旗扫描）</h3>
+<ul class="clean">
+<li>🔴 <b>Q1'26 单季现金锐减 ≈12,039</b> <span class="src s-calc">◆</span>（25,515→13,476）：经营 -6,077 + 投资 -5,822 几乎全数解释。期末现金 13,476，按此速度跑道约一个季度——与 <b>2026-05-26 新一轮增资（ESPI 11/2026）时点高度吻合</b>。</li>
+<li>🔴 <b>连续亏损 + 经营现金流不稳</b>：2024 经营 CF 转负，净利连续三年为负且 2025 扩大。</li>
+<li>🟡 <b>资本密集</b>：Capex/营收 2024≈30% <span class="src s-calc">◆</span>，连续四年投资净流出，靠融资覆盖。</li>
+<li>🟡 <b>收入 lumpy</b>：里程碑驱动，管理层自承季度波动大 <span class="src s-star">★</span>。</li>
+<li>🟡 <b>口径多变</b>：单体→合并（2025）、两套营收口径、EBITDA 口径分歧——跨期可比性差，看数先问口径。</li>
+<li>🟡 <b>大数字易误读</b>：$4.82B（IM-NASA）、€51.9M（CAMILA 总值）均非 Scanway 收入 <span class="src s-star">★</span>。</li>
+</ul>
+
+<h2><span class="num">10</span>展望（业务里程碑层面 · 非估值）</h2>
+<p class="secnote">下面只罗列「未来要发生什么、该盯什么」，按确定性分级；<b>不含目标价、估值或买卖判断</b>。</p>
+
+<h3>10.1 已确立的方向与资金</h3>
+<ul class="clean">
+<li><b>战略已定调</b>：2025-09 通过《2026–2028 发展战略》<span class="src s-third">◇</span> ESPI 28/2025，延续星座 / 国防 / 月球 / 大型公共项目四条主线。</li>
+<li><b>已完成转主板</b>：2026-03-27 登陆 GPW 主板 <span class="src s-third">◇</span>，理论上打开更广的机构资金与流动性。</li>
+<li><b>资金续接</b>：2026-05-26 启动新一轮增资 <span class="src s-third">◇</span> ESPI 11/2026（对应 Q1 现金告急）；ESA 已决定为<b>第二台</b>月球光学仪器锁定 ≈€3.3M 融资 <span class="src s-third">◇</span> ESPI 38/2025。</li>
+</ul>
+
+<h3>10.2 近 12–18 个月的关键催化（待兑现）</h3>
+<table>
+<thead><tr><th>催化事件</th><th>意义</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>月球测绘望远镜随 Intuitive Machines 发射</td><td>首台波兰商业望远镜上月球，履历跃升</td><td><span class="tag t-infer">已签约·待发射</span></td></tr>
+<tr><td>Nara Space 甲烷监测星座首 2 颗卫星交付（2026 H1）</td><td>验证「星座可复制」商业模型</td><td><span class="tag t-infer">在执行</span></td></tr>
+<tr><td>PIAST 军用星座光学仪器/图像采集</td><td>国防线落地</td><td><span class="tag t-infer">在执行</span></td></tr>
+<tr><td>CAMILA（ESA €51.9M 项目）执行合同签订</td><td>把「推荐分包」变成真实收入</td><td><span class="tag t-claim">谈判中</span></td></tr>
+<tr><td>Flytronic 无人机光电头量产、ICEYE 项目正式化</td><td>国防/雷达协同从意向走向合同</td><td><span class="tag t-open">测试/MoU 阶段</span></td></tr>
+<tr><td>工业段 Hydra 商业化首批订单</td><td>带来更可重复的本土现金</td><td><span class="tag t-claim">刚起步</span></td></tr>
+</tbody>
+</table>
+
+<h3>10.3 结构性看点 vs 待观察风险</h3>
+<div class="twocol">
+  <div class="panel real"><h4>结构性看点</h4><ul class="clean" style="margin:0">
+    <li>太空段收入一年增约 21 倍，且踩中欧洲航天主权化、国防上天、星座化三大趋势。</li>
+    <li>「星座可复制」若跑通，有望把目前 lumpy 的季度收入<b>平滑化</b>（管理层明确目标 <span class="src s-star">★</span>）。</li>
+    <li>已有真实飞行履历（EagleEye、Ariane 6）+ ESA 背书，构成信任壁垒。</li>
+  </ul></div>
+  <div class="panel myth"><h4>待观察风险（非买卖建议）</h4><ul class="clean" style="margin:0">
+    <li>现金跑道：Q1'26 单季烧 ~12M，新增资规模与到账时点是否跟上。</li>
+    <li>里程碑兑现：月球发射、星座交付能否如期，直接决定收入确认。</li>
+    <li>收入集中于出口+项目制，单一大客户/大项目波动影响大。</li>
+    <li>准则切换（GAAP→IFRS）+ 合并范围变化，使跨年可比性下降。</li>
+    <li>EagleEye 式在轨风险一旦重演，对履历信任有反噬。</li>
+  </ul></div>
+</div>
+<div class="callout blue">一句话展望：<b>未来一两年，Scanway 的看点从「能不能拿到订单」转向「能不能按期交付、并把现金接上」</b>。技术与订单的故事已基本证明，接下来是执行与资本的故事——这也是判断它能否从「烧钱的早期硬件公司」走向「自我造血的太空供应商」的分水岭。</div>
+
+<div class="callout red"><b>边界声明</b>：以上仅为「这家公司处在什么经营阶段」的客观描述。是否便宜、值不值得买、目标价、安全边际、仓位——<b>都不在本文范围</b>。那需要单独的估值/投资判断环节。</div>
+
+<div class="disc">
+<b>免责声明</b>：本文是基于 Scanway 波兰公开 filings（年报、ESPI/EBI）与公开财务数据库的<b>公司科普 + 财务事实整理</b>，纯属学习与公开数据解读，<b>不构成任何投资建议</b>。数据已尽力交叉核对并标注来源等级（★ 官方直接披露／◆ 公式计算／◇ 第三方数据库／▽ 推算／⚠ 待核矛盾）。涉及未来里程碑的判断均为客观罗列，不含买卖、估值或仓位建议。Scanway <b>无任何 SEC 备案</b>，文中「★」指波兰官方 filing。请独立判断并咨询持牌顾问。
+</div>
+
+<footer>
+<b>主要来源</b>：
+<a href="https://scanway.pl/wp-content/uploads/2025/08/159345_Scanway_raport_roczny_za_rok_obrotowy_2024-2.pdf">FY2024 年报 PDF ★（本地抽取）</a>｜
+<a href="https://scanway.pl/relacje-inwestorskie/raporty-biezace/">ESPI/EBI 当期报告</a>｜
+<a href="https://scanway.pl/relacje-inwestorskie/raporty-okresowe/">定期报告</a>｜
+<a href="https://www.biznesradar.pl/raporty-finansowe-rachunek-zyskow-i-strat/SCW">biznesradar 损益/资产负债表/现金流 ◇</a>｜
+<a href="https://www.bankier.pl/wiadomosc/SCANWAY-S-A-Uzgodnienie-z-Europejska-Agencja-Kosmiczna-warunkow-kontraktu-na-przetwarzanie-zdjec-satelitarnych-Ksiezyca-w-planowanej-misji-z-Intuitive-Machines-z-USA-8960462.html">ESA 月球图像处理合同 €500k</a><br>
+生成于 2026-05-29 · 货币 PLN · 公司科普层（不含估值）
+</footer>
+
+</main>
+</body>
+</html>
